@@ -43,8 +43,10 @@ const CARDS = {
   hex:     { name: 'Hex',           cost: 1, type: 'skill',  weak: 3, desc: s => `Enemy deals <b>${s.weak}</b> less damage next turn.` },
   tide:    { name: 'Tidal Wave',    cost: 2, type: 'attack', dmg: 7, block: 5, desc: s => `Deal <b>${s.dmg}</b> damage. Gain <b>${s.block}</b> Block.` },
   focus:   { name: 'Deep Focus',    cost: 1, type: 'power',  energyNext: 1, desc: () => `Gain <b>1</b> Energy next turn.` },
+  harpoon: { name: 'Harpoon',         cost: 2, type: 'attack', dmg: 9, draw: 1, desc: s => `Deal <b>${s.dmg}</b> damage. Draw <b>${s.draw}</b> card.` },
+  aegis:   { name: 'Bubble Aegis',    cost: 1, type: 'skill',  block: 10, desc: s => `Gain <b>${s.block}</b> Block.` },
 };
-const REWARD_POOL = ['strike', 'guard', 'bash', 'jab', 'ember', 'drain', 'fortify', 'pierce', 'wind', 'hex', 'tide', 'focus'];
+const REWARD_POOL = ['strike', 'guard', 'bash', 'jab', 'ember', 'drain', 'fortify', 'pierce', 'wind', 'hex', 'tide', 'focus', 'harpoon', 'aegis'];
 const START_DECK = ['strike', 'strike', 'strike', 'strike', 'strike', 'guard', 'guard', 'guard', 'guard', 'bash'];
 
 function cardStats(inst) {
@@ -65,15 +67,22 @@ function cardName(inst) {
   return s.name + (inst.up ? '+' : '');
 }
 
+// ---------- relics (named, shown in the HUD; earned by beating an elite) ----------
+const RELICS = {
+  coral:  { name: 'Coral Charm',       fx: '+1 Energy on turn 1 of every combat' },
+  kraken: { name: "Kraken's Eye",      fx: 'Draw +1 card every turn' },
+  anchor: { name: 'Anchor of the Deep', fx: 'Start every combat with 8 Block' },
+};
+
 // ---------- enemies ----------
 const ENEMIES = {
-  slime:   { name: 'Gloom Slime',      hp: 28, tier: 1, sub: 'A blob of the deep dark.', intents: [{ k: 'attack', v: 6 }, { k: 'attack', v: 7 }, { k: 'block', v: 6 }] },
-  bat:     { name: 'Cave Bat',         hp: 22, tier: 1, sub: 'It shrieks in the dark.', intents: [{ k: 'attack', v: 5 }, { k: 'attack', v: 5 }, { k: 'block', v: 8 }] },
-  rattler: { name: 'Bone Rattler',     hp: 26, tier: 1, sub: 'Bones that refuse to rest.', intents: [{ k: 'attack', v: 7 }, { k: 'attack', v: 6 }, { k: 'buff', v: 3 }] },
-  sentry:  { name: 'Bone Sentry',      hp: 38, tier: 2, sub: 'Guardian of the sunken gate.', intents: [{ k: 'attack', v: 8 }, { k: 'attack', v: 9 }, { k: 'block', v: 9 }] },
-  cultist: { name: 'Mire Cultist',     hp: 34, tier: 2, sub: 'It chants to the drowned god.', intents: [{ k: 'attack', v: 6 }, { k: 'buff', v: 4 }, { k: 'attack', v: 8 }] },
-  knight:  { name: 'Deep Knight',      hp: 56, tier: 'elite', sub: 'ELITE — Champion of the abyss.', intents: [{ k: 'attack', v: 10 }, { k: 'attack', v: 12 }, { k: 'block', v: 10 }, { k: 'buff', v: 4 }] },
-  king:    { name: 'The Drowned King', hp: 82, tier: 'boss', sub: 'BOSS — Ruler of the sunken deep.', intents: [{ k: 'attack', v: 11 }, { k: 'attack', v: 13 }, { k: 'block', v: 12 }, { k: 'buff', v: 5 }] },
+  slime:   { name: 'Gloom Slime',      hp: 24, tier: 1, sub: 'A blob of the deep dark.', intents: [{ k: 'attack', v: 5 }, { k: 'attack', v: 6 }, { k: 'block', v: 6 }] },
+  bat:     { name: 'Cave Bat',         hp: 20, tier: 1, sub: 'It shrieks in the dark.', intents: [{ k: 'attack', v: 4 }, { k: 'attack', v: 5 }, { k: 'block', v: 8 }] },
+  rattler: { name: 'Bone Rattler',     hp: 24, tier: 1, sub: 'Bones that refuse to rest.', intents: [{ k: 'attack', v: 6 }, { k: 'attack', v: 5 }, { k: 'buff', v: 3 }] },
+  sentry:  { name: 'Bone Sentry',      hp: 34, tier: 2, sub: 'Guardian of the sunken gate.', intents: [{ k: 'attack', v: 8 }, { k: 'attack', v: 9 }, { k: 'block', v: 9 }] },
+  cultist: { name: 'Mire Cultist',     hp: 32, tier: 2, sub: 'It chants to the drowned god.', intents: [{ k: 'attack', v: 6 }, { k: 'buff', v: 4 }, { k: 'attack', v: 8 }] },
+  knight:  { name: 'Deep Knight',      hp: 50, tier: 'elite', sub: 'ELITE — Champion of the abyss.', intents: [{ k: 'attack', v: 10 }, { k: 'attack', v: 12 }, { k: 'block', v: 10 }, { k: 'buff', v: 4 }] },
+  king:    { name: 'The Drowned King', hp: 76, tier: 'boss', sub: 'BOSS — Ruler of the sunken deep.', intents: [{ k: 'attack', v: 11 }, { k: 'attack', v: 13 }, { k: 'block', v: 12 }, { k: 'buff', v: 5 }] },
 };
 const TIER1 = ['slime', 'bat', 'rattler'];
 const TIER2 = ['sentry', 'cultist'];
@@ -127,9 +136,10 @@ function newRun(seed) {
     row: 0,
     lane: -1,           // lane chosen in current row (-1 = before row 0)
     floor: 1,
-    hp: 60,
-    maxHp: 60,
+    hp: 70,
+    maxHp: 70,
     gold: 0,
+    relics: [],
     deck: START_DECK.map(id => ({ id, up: 0 })),
     map: buildMap(rng),
     path: [],           // {row, lane} chosen per row, for the map's "cleared" marks
@@ -186,10 +196,13 @@ function pickIntent(enemy, avoidRepeat) {
 function startCombat(node) {
   const enemy = makeEnemy(pickEnemyFor(node));
   const draw = G.rng.shuffle(G.deck.map(c => ({ ...c })));
+  const hasRelic = id => G.relics.includes(id);
   G.combat = {
     enemy, node,
     hand: [], draw, discard: [], exhaust: [],
-    energy: 3, maxEnergy: 3, energyNext: 0, block: 0, turn: 1,
+    energy: 3, maxEnergy: 3, energyNext: 0,
+    block: hasRelic('anchor') ? 8 : 0, turn: 1,
+    firstTurnBonus: hasRelic('coral') ? 1 : 0,
   };
   G.phase = 'combat';
   pickIntent(enemy, false);
@@ -205,10 +218,10 @@ function startTurn(first) {
     G.stats.turns += 1;
     pickIntent(c.enemy, true);
   }
-  c.block = 0;
-  c.energy = c.maxEnergy + c.energyNext;
+  c.block = (c.turn === 1 && G.relics.includes('anchor')) ? 8 : 0;
+  c.energy = c.maxEnergy + c.energyNext + (c.turn === 1 ? (c.firstTurnBonus || 0) : 0);
   c.energyNext = 0;
-  drawCards(5);
+  drawCards(5 + (G.relics.includes('kraken') ? 1 : 0));
   render();
 }
 
@@ -308,13 +321,23 @@ function winCombat() {
   G.stats.goldEarned += goldGain;
   beep(880, 0.12);
   if (node.type === 'boss') { G.stats.floorsCleared += 1; winRun(); return; }
+  // Elite win awards a named relic (first unowned one, shuffled).
+  let relic = null;
+  if (node.type === 'elite') {
+    const owned = new Set(G.relics);
+    const unowned = G.rng.shuffle(Object.keys(RELICS).filter(id => !owned.has(id)));
+    if (unowned.length) {
+      relic = unowned[0];
+      G.relics.push(relic);
+    }
+  }
   // Reward: choose 1 of 3 cards.
   const pool = G.rng.shuffle(REWARD_POOL);
   const choices = pool.slice(0, 3);
-  G.reward = { choices, gold: goldGain };
+  G.reward = { choices, gold: goldGain, relic };
   G.combat = null;
   G.phase = 'reward';
-  setLog(`${node.type === 'elite' ? 'Elite' : 'Battle'} won! +${goldGain} gold. Choose 1 of 3 cards.`);
+  setLog(`${node.type === 'elite' ? 'Elite' : 'Battle'} won! +${goldGain} gold${G.reward.relic ? ` + relic ${RELICS[G.reward.relic].name}` : ''}. Choose 1 of 3 cards.`);
   render();
 }
 
@@ -364,7 +387,7 @@ function chooseReward(cardId) {
 
 function restHeal() {
   if (!G || G.phase !== 'rest') return false;
-  const healed = Math.min(G.maxHp - G.hp, 20);
+  const healed = Math.min(G.maxHp - G.hp, 25);
   G.hp += healed;
   setLog(`You rest by the fire and recover ${healed} HP.`);
   advanceRow();
@@ -428,6 +451,14 @@ function renderHUD() {
   $('#hud-deck').textContent = G.deck.length;
   const c = G.combat;
   $('#hud-discard').textContent = c ? c.discard.length : 0;
+  let relicEl = document.getElementById('hud-relics');
+  if (!relicEl) {
+    relicEl = document.createElement('div');
+    relicEl.id = 'hud-relics';
+    relicEl.className = 'hud-item';
+    document.getElementById('hud').appendChild(relicEl);
+  }
+  relicEl.innerHTML = G.relics.map(id => `<span class="relic-chip" title="${RELICS[id].fx}">✦ ${RELICS[id].name} <span class="relic-fx">${RELICS[id].fx}</span></span>`).join('') || '<span class="hud-label">Relics: none yet — beat an Elite</span>';
 }
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
@@ -465,6 +496,7 @@ function titleHTML() {
   return `<div class="title-screen">
     <h1>⚓ DECK OF THE DEEP</h1>
     <p class="tagline">A roguelike deckbuilder beneath the waves.</p>
+    <p class="hook">⚔️ 7 floors. 1 king. Can you survive the deep?</p>
     <div class="howto">
       <b>How to play:</b> Pick a path through 7 floors of rooms — battles, an elite, rest sites and a shrine —
       then face <b>The Drowned King</b>.<br>
@@ -528,11 +560,17 @@ function combatHTML() {
   for (let i = 0; i < c.maxEnergy; i++) {
     orbs += `<span class="orb ${i < c.energy ? '' : 'spent'}">${i < c.energy ? '●' : '○'}</span>`;
   }
+  const banner = e.tier === 'boss'
+    ? `<div class="hook-banner boss">👑 FINAL BOSS — THE DROWNED KING<span class="banner-sub">Defeat him and the deep is yours!</span></div>`
+    : e.tier === 'elite'
+      ? `<div class="hook-banner">💀 ELITE — ${esc(e.name.toUpperCase())} BLOCKS YOUR PATH!<span class="banner-sub">Beat this elite to claim a named relic.</span></div>`
+      : `<div class="hook-banner">⚔️ FLOOR ${G.floor} — ${esc(e.name.toUpperCase())} BLOCKS YOUR PATH!</div>`;
   const handHTML = c.hand.map((inst, i) => {
     const s = cardStats(inst);
     return cardHTML(inst, i, s.cost > c.energy);
   }).join('');
   return `
+  ${banner}
   <div class="combat-top">
     <div class="enemy-panel">
       <div class="enemy-name">${esc(e.name)} ${e.tier === 'elite' ? '💀' : e.tier === 'boss' ? '👑' : ''}</div>
@@ -543,7 +581,8 @@ function combatHTML() {
     </div>
     <div class="player-panel">
       <div class="player-name">🤿 The Diver — You</div>
-      <div class="enemy-sub">Turn ${c.turn} • Floor ${G.floor} of 7</div>
+      <div class="hero-hp">❤ ${G.hp} <small>/ ${G.maxHp} HP</small></div>
+      <div class="enemy-sub">Turn ${c.turn} • Floor ${G.floor} of 7${G.relics.length ? ' • Relics: ' + G.relics.map(id => RELICS[id].name).join(', ') : ''}</div>
       ${barHTML(G.hp, G.maxHp, 'hp')}
       <div>${c.block > 0 ? `<span class="block-badge">🛡️ Block ${c.block}</span>` : ''}</div>
       <div class="energy-row"><span class="energy-label">ENERGY</span>${orbs}<span class="piles">&nbsp; ${c.energy} / ${c.maxEnergy}</span></div>
@@ -571,6 +610,7 @@ function rewardHTML() {
     <h1>🏆 Victory!</h1>
     <p class="sub">The room is cleared. Choose <b>1 card</b> to add to your deck.</p>
     <p class="reward-gold">+${r.gold} gold &nbsp;•&nbsp; Total gold: ${G.gold}</p>
+    <div class="reward-strip">🎁 Rewards this fight: +${r.gold} gold • 1 new card • ${r.relic ? '✦ Relic: ' + RELICS[r.relic].name + ' — ' + RELICS[r.relic].fx : 'no relic (beat an Elite for one)'}</div>
     <div class="choice-row" id="reward-choices">${cards}</div>
     <p class="sub">Deck now has ${G.deck.length} cards.</p>
   </div>`;
@@ -591,7 +631,7 @@ function restHTML() {
     <h1>🔥 Rest Site</h1>
     <p>A campfire flickers in the dark water. Your HP is <b>${G.hp} / ${G.maxHp}</b>.</p>
     <div class="choice-row">
-      <button class="btn primary" id="rest-heal">😴 Rest — heal 20 HP</button>
+      <button class="btn primary" id="rest-heal">😴 Rest — heal 25 HP</button>
       <button class="btn" id="rest-sharpen" ${upgradable === 0 ? 'disabled' : ''}>⚒️ Sharpen a card (${upgradable} can be upgraded)</button>
     </div>
     <p class="sub">Sharpening upgrades a random card: +3 damage, +3 Block, or a stronger effect.</p>
@@ -700,6 +740,7 @@ window.__deckdeep = {
       hp: G.hp,
       maxHp: G.maxHp,
       gold: G.gold,
+      relics: G.relics.map(id => RELICS[id].name),
       deckSize: G.deck.length,
       deck: G.deck.map(cardName),
       availableNodes: availableNodes(),
@@ -728,8 +769,15 @@ window.__deckdeep = {
     if (kind === 'map') { newRun(seed); return; }
     if (kind === 'combat') { newRun(seed); chooseNode(availableNodes()[0]); return; }
     if (kind === 'reward') {
-      newRun(seed); chooseNode(availableNodes()[0]);
-      if (G.phase === 'combat') { G.combat.enemy.hp = 1; damageEnemy(999); winCombat(); }
+      // Play honestly through rows 0-1, then beat the elite on row 2,
+      // so the reward screen shows a real named relic.
+      newRun(seed);
+      for (let r = 0; r < 3; r++) {
+        const lane = r === 2 ? 1 : availableNodes()[0];
+        chooseNode(lane);
+        if (G.phase === 'combat') { G.combat.enemy.hp = 1; damageEnemy(999); winCombat(); }
+        if (G.phase === 'reward' && r < 2) chooseReward(G.reward.choices[0]);
+      }
       return;
     }
     if (kind === 'end') {
