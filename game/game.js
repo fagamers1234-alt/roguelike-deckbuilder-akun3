@@ -303,12 +303,11 @@ function winCombat() {
   const c = G.combat;
   const node = c.node;
   G.stats.kills += 1;
-  G.stats.floorsCleared += 1;
   const goldGain = node.type === 'elite' ? G.rng.int(22, 30) : node.type === 'boss' ? 0 : G.rng.int(12, 20);
   G.gold += goldGain;
   G.stats.goldEarned += goldGain;
   beep(880, 0.12);
-  if (node.type === 'boss') { winRun(); return; }
+  if (node.type === 'boss') { G.stats.floorsCleared += 1; winRun(); return; }
   // Reward: choose 1 of 3 cards.
   const pool = G.rng.shuffle(REWARD_POOL);
   const choices = pool.slice(0, 3);
@@ -342,6 +341,8 @@ function chooseNode(lane) {
 }
 
 function advanceRow() {
+  // The room just resolved counts as one cleared floor (combat, rest or event).
+  G.stats.floorsCleared += 1;
   G.row += 1;
   G.lane = -1;
   G.phase = 'map';
