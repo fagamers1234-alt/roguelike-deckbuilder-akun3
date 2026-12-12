@@ -1,1 +1,55 @@
-Ly8gRGVjayBvZiB0aGUgRGVlcCDigJQgZW50cnkgaGFuZC1pbiBmb3IgdGhlIG1ha2UuZnVuIGJlc3Qgcm9ndWVsaWtlIGRlY2tidWlsZGVyIGdhbWUgYm91bnR5LgovLyBOb2RlIDIyLCBzdGFuZGFyZCBsaWJyYXJ5IG9ubHkuIFRoaXMgcHJvZ3JhbSBjb3BpZXMgdGhlIHN0YXRpYyBnYW1lIGluCi8vIGdhbWUvIGFuZCB0aGUgc2NyZWVuc2hvdHMgaW4gc2NyZWVuc2hvdHMvIGludG8gdGhlIG91dHB1dCBkaXJlY3RvcnksIHRoZW4KLy8gYXNrcyB0aGUgdmVuZG9yZWQgbWFrZS5mdW4gbGlicmFyeSB0byB3cml0ZSAvb3V0cHV0L2Rvc3NpZXIuanNvbiBmcm9tIHRoZW0uCi8vCi8vIE91dHNpZGUgdGhlIGdyYWRlciwgTUFLRUZVTl9PVVRQVVRfRElSIHN0YW5kcyBpbiBmb3IgL291dHB1dDoKLy8gICBta2RpciAtcCBvdXQgJiYgTUFLRUZVTl9PVVRQVVRfRElSPW91dCBub2RlIG1haW4udHMKLy8gUnVuIGl0IHR3aWNlOiBib3RoIHJ1bnMgbXVzdCB3cml0ZSBieXRlLWlkZW50aWNhbCBvdXRwdXQuCgppbXBvcnQgeyBjcFN5bmMsIGV4aXN0c1N5bmMsIG1rZGlyU3luYywgd3JpdGVGaWxlU3luYyB9IGZyb20gJ25vZGU6ZnMnOwppbXBvcnQgeyBqb2luIH0gZnJvbSAnbm9kZTpwYXRoJzsKaW1wb3J0IHsgZmlsZVVSTFRvUGF0aCB9IGZyb20gJ25vZGU6dXJsJzsKaW1wb3J0IHsKICBidWlsZERvc3NpZXIsCiAgRG9zc2llckVycm9yLAogIHR5cGUgRG9zc2llckNhcHMsCn0gZnJvbSAnLi92ZW5kb3IvbWFrZWZ1bi1nYW1lLnRzJzsKCi8vIFRoZSBmb2xkZXIgdGhpcyBmaWxlIGxpdmVzIGluLCBhbmQgd2hlcmUgdGhlIGVudHJ5IGdvZXMuCmNvbnN0IHJlcG9Sb290ID0gZmlsZVVSTFRvUGF0aChuZXcgVVJMKCcuJywgaW1wb3J0Lm1ldGEudXJsKSk7CmNvbnN0IG91dHB1dERpciA9IHByb2Nlc3MuZW52Lk1BS0VGVU5fT1VUUFVUX0RJUiA/PyAnL291dHB1dCc7CgovLyBUaGUgZ2F0ZSdzIG93biBsaW1pdHMgZm9yIHRoaXMgYm91bnR5OiBhdCBtb3N0IDQgc2NyZWVuc2hvdHMgb2YgMjU2IEtpQiwKLy8gYXQgbW9zdCA5OTMgZW50cmllcyAvIDQ4IE1pQiB1bmRlciBnYW1lLywgYW5kIGEgMTYwIEtpQiBkb3NzaWVyIHRleHQgY2FwLgpjb25zdCBjYXBzOiBEb3NzaWVyQ2FwcyA9IHsKICB0ZXh0X21heF9ieXRlczogMTYzODQwLAogIHNjcmVlbnNob3RzOiB7IG1heDogNCwgbWF4X2J5dGVzOiAyNjIxNDQgfSwKICBnYW1lX21heF9maWxlczogOTkzLAogIGdhbWVfbWF4X2J5dGVzOiA1MDMzMTY0OCwKICBnYW1lX3BhdGhfbWF4X2J5dGVzOiAxMDAwLAp9OwoKZnVuY3Rpb24gaGFuZEluKCk6IHZvaWQgewogIG1rZGlyU3luYyhvdXRwdXREaXIsIHsgcmVjdXJzaXZlOiB0cnVlIH0pOwogIGNwU3luYyhqb2luKHJlcG9Sb290LCAnZ2FtZScpLCBqb2luKG91dHB1dERpciwgJ2dhbWUnKSwgeyByZWN1cnNpdmU6IHRydWUgfSk7CiAgbWtkaXJTeW5jKGpvaW4ob3V0cHV0RGlyLCAnc2NyZWVuc2hvdHMnKSwgeyByZWN1cnNpdmU6IHRydWUgfSk7CiAgaWYgKGV4aXN0c1N5bmMoam9pbihyZXBvUm9vdCwgJ3NjcmVlbnNob3RzJykpKSB7CiAgICBjcFN5bmMoam9pbihyZXBvUm9vdCwgJ3NjcmVlbnNob3RzJyksIGpvaW4ob3V0cHV0RGlyLCAnc2NyZWVuc2hvdHMnKSwgewogICAgICByZWN1cnNpdmU6IHRydWUsCiAgICB9KTsKICB9CiAgdHJ5IHsKICAgIHdyaXRlRmlsZVN5bmMoam9pbihvdXRwdXREaXIsICdkb3NzaWVyLmpzb24nKSwgYnVpbGREb3NzaWVyKG91dHB1dERpciwgY2FwcykpOwogIH0gY2F0Y2ggKGVycikgewogICAgaWYgKGVyciBpbnN0YW5jZW9mIERvc3NpZXJFcnJvcikgewogICAgICBjb25zb2xlLmVycm9yKGBtYWluLnRzOiBkb3NzaWVyIHJlZnVzZWQ6ICR7ZXJyLm1lc3NhZ2V9YCk7CiAgICAgIHByb2Nlc3MuZXhpdENvZGUgPSAxOwogICAgICByZXR1cm47CiAgICB9CiAgICB0aHJvdyBlcnI7CiAgfQogIGNvbnNvbGUubG9nKGBtYWluLnRzOiB3cm90ZSAke2pvaW4ob3V0cHV0RGlyLCAnZG9zc2llci5qc29uJyl9YCk7Cn0KCmhhbmRJbigpOwo=
+// Deck of the Deep — entry hand-in for the make.fun best roguelike deckbuilder game bounty.
+// Node 22, standard library only. This program copies the static game in
+// game/ and the screenshots in screenshots/ into the output directory, then
+// asks the vendored make.fun library to write /output/dossier.json from them.
+//
+// Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Run it twice: both runs must write byte-identical output.
+
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {
+  buildDossier,
+  DossierError,
+  type DossierCaps,
+} from './vendor/makefun-game.ts';
+
+// The folder this file lives in, and where the entry goes.
+const repoRoot = fileURLToPath(new URL('.', import.meta.url));
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// The gate's own limits for this bounty: at most 4 screenshots of 256 KiB,
+// at most 993 entries / 48 MiB under game/, and a 160 KiB dossier text cap.
+const caps: DossierCaps = {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
+};
+
+function handIn(): void {
+  mkdirSync(outputDir, { recursive: true });
+  cpSync(join(repoRoot, 'game'), join(outputDir, 'game'), { recursive: true });
+  mkdirSync(join(outputDir, 'screenshots'), { recursive: true });
+  if (existsSync(join(repoRoot, 'screenshots'))) {
+    cpSync(join(repoRoot, 'screenshots'), join(outputDir, 'screenshots'), {
+      recursive: true,
+    });
+  }
+  try {
+    writeFileSync(join(outputDir, 'dossier.json'), buildDossier(outputDir, caps));
+  } catch (err) {
+    if (err instanceof DossierError) {
+      console.error(`main.ts: dossier refused: ${err.message}`);
+      process.exitCode = 1;
+      return;
+    }
+    throw err;
+  }
+  console.log(`main.ts: wrote ${join(outputDir, 'dossier.json')}`);
+}
+
+handIn();

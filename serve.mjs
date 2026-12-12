@@ -1,1 +1,42 @@
-Ly8gQSB0aW55IHN0YXRpYyBzZXJ2ZXIgZm9yIGdhbWUvIChOb2RlIDIyLCBzdGFuZGFyZCBsaWJyYXJ5IG9ubHkpLCBkZXYgdXNlIG9ubHkuCi8vIGBub2RlIHNlcnZlLm1qc2Agc2VydmVzIGdhbWUvIG9uIGh0dHA6Ly9sb2NhbGhvc3Q6ODA4MC4KaW1wb3J0IHsgY3JlYXRlUmVhZFN0cmVhbSwgc3RhdFN5bmMgfSBmcm9tICdub2RlOmZzJzsKaW1wb3J0IHsgY3JlYXRlU2VydmVyIH0gZnJvbSAnbm9kZTpodHRwJzsKaW1wb3J0IHsgZXh0bmFtZSwgam9pbiwgbm9ybWFsaXplLCByZXNvbHZlLCBzZXAgfSBmcm9tICdub2RlOnBhdGgnOwppbXBvcnQgeyBmaWxlVVJMVG9QYXRoIH0gZnJvbSAnbm9kZTp1cmwnOwoKY29uc3Qgcm9vdCA9IHJlc29sdmUoZmlsZVVSTFRvUGF0aChuZXcgVVJMKCcuL2dhbWUnLCBpbXBvcnQubWV0YS51cmwpKSk7CmNvbnN0IHBvcnQgPSA4MDgwOwpjb25zdCBNSU1FID0gewogICcuaHRtbCc6ICd0ZXh0L2h0bWw7IGNoYXJzZXQ9dXRmLTgnLAogICcuanMnOiAndGV4dC9qYXZhc2NyaXB0OyBjaGFyc2V0PXV0Zi04JywKICAnLmNzcyc6ICd0ZXh0L2NzczsgY2hhcnNldD11dGYtOCcsCiAgJy5qc29uJzogJ2FwcGxpY2F0aW9uL2pzb247IGNoYXJzZXQ9dXRmLTgnLAogICcucG5nJzogJ2ltYWdlL3BuZycsCiAgJy5qcGcnOiAnaW1hZ2UvanBlZycsCn07CmNyZWF0ZVNlcnZlcigocmVxdWVzdCwgcmVzcG9uc2UpID0+IHsKICBjb25zdCB1cmwgPSBuZXcgVVJMKHJlcXVlc3QudXJsID8/ICcvJywgJ2h0dHA6Ly9sb2NhbGhvc3QnKTsKICBsZXQgcGF0aG5hbWUgPSB1cmwucGF0aG5hbWU7CiAgaWYgKHBhdGhuYW1lLmVuZHNXaXRoKCcvJykpIHBhdGhuYW1lICs9ICdpbmRleC5odG1sJzsKICBjb25zdCBmaWxlID0gcmVzb2x2ZShqb2luKHJvb3QsIG5vcm1hbGl6ZShwYXRobmFtZSkpKTsKICBpZiAoZmlsZSAhPT0gcm9vdCAmJiAhZmlsZS5zdGFydHNXaXRoKHJvb3QgKyBzZXApKSB7CiAgICByZXNwb25zZS53cml0ZUhlYWQoNDAzKS5lbmQoJ2ZvcmJpZGRlbicpOwogICAgcmV0dXJuOwogIH0KICBsZXQgc2l6ZTsKICB0cnkgewogICAgY29uc3Qgc3RhdHMgPSBzdGF0U3luYyhmaWxlKTsKICAgIGlmICghc3RhdHMuaXNGaWxlKCkpIHRocm93IG5ldyBFcnJvcignbm90IGEgZmlsZScpOwogICAgc2l6ZSA9IHN0YXRzLnNpemU7CiAgfSBjYXRjaCB7CiAgICByZXNwb25zZS53cml0ZUhlYWQoNDA0KS5lbmQoJ25vdCBmb3VuZCcpOwogICAgcmV0dXJuOwogIH0KICByZXNwb25zZS53cml0ZUhlYWQoMjAwLCB7CiAgICAnY29udGVudC10eXBlJzogTUlNRVtleHRuYW1lKGZpbGUpLnRvTG93ZXJDYXNlKCldID8/ICdhcHBsaWNhdGlvbi9vY3RldC1zdHJlYW0nLAogICAgJ2NvbnRlbnQtbGVuZ3RoJzogc2l6ZSwKICAgICdjYWNoZS1jb250cm9sJzogJ25vLXN0b3JlJywKICB9KTsKICBjcmVhdGVSZWFkU3RyZWFtKGZpbGUpLnBpcGUocmVzcG9uc2UpOwp9KS5saXN0ZW4ocG9ydCwgJzEyNy4wLjAuMScsICgpID0+IGNvbnNvbGUubG9nKGBkZWNrIG9mIHRoZSBkZWVwIG9uIGh0dHA6Ly8xMjcuMC4wLjE6JHtwb3J0fWApKTsK
+// A tiny static server for game/ (Node 22, standard library only), dev use only.
+// `node serve.mjs` serves game/ on http://localhost:8080.
+import { createReadStream, statSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, normalize, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(fileURLToPath(new URL('./game', import.meta.url)));
+const port = 8080;
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+};
+createServer((request, response) => {
+  const url = new URL(request.url ?? '/', 'http://localhost');
+  let pathname = url.pathname;
+  if (pathname.endsWith('/')) pathname += 'index.html';
+  const file = resolve(join(root, normalize(pathname)));
+  if (file !== root && !file.startsWith(root + sep)) {
+    response.writeHead(403).end('forbidden');
+    return;
+  }
+  let size;
+  try {
+    const stats = statSync(file);
+    if (!stats.isFile()) throw new Error('not a file');
+    size = stats.size;
+  } catch {
+    response.writeHead(404).end('not found');
+    return;
+  }
+  response.writeHead(200, {
+    'content-type': MIME[extname(file).toLowerCase()] ?? 'application/octet-stream',
+    'content-length': size,
+    'cache-control': 'no-store',
+  });
+  createReadStream(file).pipe(response);
+}).listen(port, '127.0.0.1', () => console.log(`deck of the deep on http://127.0.0.1:${port}`));

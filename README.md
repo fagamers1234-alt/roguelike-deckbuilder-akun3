@@ -1,1 +1,43 @@
-IyBEZWNrIG9mIHRoZSBEZWVwCgohW0JvdW50eV0oaHR0cHM6Ly9tYWtlLmZ1bi9iYWRnZS9iZXN0LXJvZ3VlbGlrZS1kZWNrYnVpbGRlci1nYW1lLTIwMjYxMjEyLTE2MDAuc3ZnKQohW1JhbmtdKGh0dHBzOi8vbWFrZS5mdW4vYmFkZ2UvYmVzdC1yb2d1ZWxpa2UtZGVja2J1aWxkZXItZ2FtZS0yMDI2MTIxMi0xNjAwL2ZhZ2FtZXJzMTIzNC1hbHQvcm9ndWVsaWtlLWRlY2tidWlsZGVyLWFrdW4zL3Jhbmsuc3ZnKQohW1Jld2FyZF0oaHR0cHM6Ly9tYWtlLmZ1bi9iYWRnZS9iZXN0LXJvZ3VlbGlrZS1kZWNrYnVpbGRlci1nYW1lLTIwMjYxMjEyLTE2MDAvZmFnYW1lcnMxMjM0LWFsdC9yb2d1ZWxpa2UtZGVja2J1aWxkZXItYWt1bjMvcmV3YXJkLnN2ZykKCkFuIG9yaWdpbmFsIHJvZ3VlbGlrZSBkZWNrYnVpbGRlciBidWlsdCBmb3IgdGhlIFttYWtlLmZ1biBiZXN0IHJvZ3VlbGlrZSBkZWNrYnVpbGRlciBnYW1lIGJvdW50eV0oaHR0cHM6Ly9tYWtlLmZ1bi9ib3VudHkvYmVzdC1yb2d1ZWxpa2UtZGVja2J1aWxkZXItZ2FtZS0yMDI2MTIxMi0xNjAwKS4KCiMjIEhvdyB0byBwbGF5CgpEaXZlIHRocm91Z2ggNyBmbG9vcnMgb2YgYSBzdW5rZW4gbWFwIOKAlCBiYXR0bGVzLCBhbiBlbGl0ZSwgcmVzdCBzaXRlcyBhbmQgYSBzaHJpbmUg4oCUIHRoZW4gZGVmZWF0ICoqVGhlIERyb3duZWQgS2luZyoqIHRvIHdpbiB0aGUgcnVuLgoKLSAqKk1hcDoqKiBwaWNrIHlvdXIgcGF0aCB0aHJvdWdoIGJyYW5jaGluZyByb29tczsgdGhlIHJ1biBlbmRzIGF0IHRoZSBib3NzIG9uIGZsb29yIDcKLSAqKkNvbWJhdDoqKiBlYWNoIHR1cm4gZ2l2ZXMgeW91ICoqMyBFbmVyZ3kqKiBhbmQgKio1IGNhcmRzKiog4oCUIGNsaWNrIGEgY2FyZCB0byBwbGF5IGl0OyB3YXRjaCB0aGUgZW5lbXkncyAqKmludGVudCoqIHRvIHNlZSBleGFjdGx5IHdoYXQgaXQgd2lsbCBkbyBuZXh0Ci0gKipEZWNrOioqIGFmdGVyIGV2ZXJ5IHZpY3RvcnksIGFkZCAqKjEgb2YgMyBjYXJkcyoqIHRvIHlvdXIgZGVjazsgcmVzdCB0byBoZWFsIDIwIEhQIG9yIHNoYXJwZW4gYSBjYXJkICgrMyBkYW1hZ2UgLyArMyBCbG9jaykKLSAqKkNhcmRzOioqIGF0dGFja3MsIGJsb2NrcywgY2FyZCBkcmF3LCBoZXhlcyBhbmQgZW5lcmd5IHBvd2VycyDigJQgMTIgY2FyZCB0eXBlcywgdXBncmFkZXMgaW5jbHVkZWQKLSAqKlNjb3JlOioqIGtpbGxzLCBjYXJkcyBwbGF5ZWQsIHR1cm5zIGZvdWdodCwgZ29sZCBlYXJuZWQgYW5kIGZpbmFsIGRlY2sgc2l6ZSBvbiB0aGUgZW5kIHNjcmVlbgoKIyMgUnVuIGl0CgpTdGF0aWMgZmlsZXMgb25seSDigJQgbm8gYnVpbGQgc3RlcCwgbm8gbmV0d29yazoKCmBgYHNoCiMgc2VydmUgZ2FtZS8gd2l0aCBhbnkgc3RhdGljIHNlcnZlciwgdGhlbiBvcGVuIGh0dHA6Ly9sb2NhbGhvc3Q6ODA4MApub2RlIHNlcnZlLm1qcyAgICMgc2VydmVzIGdhbWUvIG9uIDo4MDgwIChkZXYgaGVscGVyIGluIHRoaXMgcmVwbykKYGBgCgpPciBvcGVuIGBnYW1lL2luZGV4Lmh0bWxgIHRocm91Z2ggYW55IHN0YXRpYyBIVFRQIHNlcnZlci4gYD9zZWVkPTxudW1iZXI+YCBpbiB0aGUgVVJMIHBsYXlzIGEgZml4ZWQgbWFwIGxheW91dCAoaGFuZHkgZm9yIHJlcGxheXMgYW5kIHNjcmVlbnNob3RzKS4gS2V5Ym9hcmQ6IDHigJM5IHBsYXlzIGEgY2FyZCwgU3BhY2UgZW5kcyB0aGUgdHVybi4KCiMjIExheW91dAoKLSBgZ2FtZS9pbmRleC5odG1sYCArIGBnYW1lL3N0eWxlLmNzc2Ag4oCUIHBhZ2UsIEhVRCwgbWFwIGFuZCBjYXJkIHN0eWxpbmcKLSBgZ2FtZS9nYW1lLmpzYCDigJQgdGhlIHdob2xlIGdhbWU6IHNlZWRlZCBSTkcsIG1hcCBnZW5lcmF0aW9uLCB0dXJuLWJhc2VkIGNvbWJhdCwgcmV3YXJkcywgcmVzdCwgZXZlbnRzLCBlbmQgc2NyZWVucwotIGBtYWluLnRzYCDigJQgaGFuZC1pbiBwcm9ncmFtOiBjb3BpZXMgYGdhbWUvYCBhbmQgYHNjcmVlbnNob3RzL2AgdG8gYC9vdXRwdXRgIGFuZCB3cml0ZXMgYGRvc3NpZXIuanNvbmAKLSBgdmVuZG9yL21ha2VmdW4tZ2FtZS50c2Ag4oCUIHRoZSBraXQncyBkb3NzaWVyIGxpYnJhcnksIHVuY2hhbmdlZAoKIyMgSGFuZCBpbgoKYGBgc2gKbWtkaXIgLXAgb3V0ICYmIE1BS0VGVU5fT1VUUFVUX0RJUj1vdXQgbm9kZSBtYWluLnRzCmBgYAoKUnVuIGl0IHR3aWNlOiBib3RoIHJ1bnMgbXVzdCB3cml0ZSBieXRlLWlkZW50aWNhbCBvdXRwdXQuCg==
+# Deck of the Deep
+
+![Bounty](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600.svg)
+![Rank](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/fagamers1234-alt/roguelike-deckbuilder-akun3/rank.svg)
+![Reward](https://make.fun/badge/best-roguelike-deckbuilder-game-20261212-1600/fagamers1234-alt/roguelike-deckbuilder-akun3/reward.svg)
+
+An original roguelike deckbuilder built for the [make.fun best roguelike deckbuilder game bounty](https://make.fun/bounty/best-roguelike-deckbuilder-game-20261212-1600).
+
+## How to play
+
+Dive through 7 floors of a sunken map — battles, an elite, rest sites and a shrine — then defeat **The Drowned King** to win the run.
+
+- **Map:** pick your path through branching rooms; the run ends at the boss on floor 7
+- **Combat:** each turn gives you **3 Energy** and **5 cards** — click a card to play it; watch the enemy's **intent** to see exactly what it will do next
+- **Deck:** after every victory, add **1 of 3 cards** to your deck; rest to heal 20 HP or sharpen a card (+3 damage / +3 Block)
+- **Cards:** attacks, blocks, card draw, hexes and energy powers — 12 card types, upgrades included
+- **Score:** kills, cards played, turns fought, gold earned and final deck size on the end screen
+
+## Run it
+
+Static files only — no build step, no network:
+
+```sh
+# serve game/ with any static server, then open http://localhost:8080
+node serve.mjs   # serves game/ on :8080 (dev helper in this repo)
+```
+
+Or open `game/index.html` through any static HTTP server. `?seed=<number>` in the URL plays a fixed map layout (handy for replays and screenshots). Keyboard: 1–9 plays a card, Space ends the turn.
+
+## Layout
+
+- `game/index.html` + `game/style.css` — page, HUD, map and card styling
+- `game/game.js` — the whole game: seeded RNG, map generation, turn-based combat, rewards, rest, events, end screens
+- `main.ts` — hand-in program: copies `game/` and `screenshots/` to `/output` and writes `dossier.json`
+- `vendor/makefun-game.ts` — the kit's dossier library, unchanged
+
+## Hand in
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+Run it twice: both runs must write byte-identical output.

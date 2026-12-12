@@ -1,1 +1,132 @@
-LyogRGVjayBvZiB0aGUgRGVlcCDigJQgZGVlcC1zZWEgcm9ndWVsaWtlIGRlY2tidWlsZGVyLiBObyBkZXBlbmRlbmNpZXMsIG5vIG5ldHdvcmsuICovCiogeyBib3gtc2l6aW5nOiBib3JkZXItYm94OyB9Cmh0bWwsIGJvZHkgeyBtYXJnaW46IDA7IHBhZGRpbmc6IDA7IH0KYm9keSB7CiAgYmFja2dyb3VuZDogIzA0MTIxZiByYWRpYWwtZ3JhZGllbnQoMTIwMHB4IDcwMHB4IGF0IDUwJSAtMTAlLCAjMGIzNTUwIDAlLCAjMDQxMjFmIDU1JSwgIzAyMGExMiAxMDAlKTsKICBjb2xvcjogI2Q3ZjNmZjsKICBmb250LWZhbWlseTogIlNlZ29lIFVJIiwgIkhlbHZldGljYSBOZXVlIiwgQXJpYWwsIHNhbnMtc2VyaWY7CiAgbWluLWhlaWdodDogMTAwdmg7Cn0KI2FwcCB7IG1heC13aWR0aDogMTI4MHB4OyBtYXJnaW46IDAgYXV0bzsgcGFkZGluZzogMCAxNnB4IDI0cHg7IH0KCi8qIC0tLS0gSFVEIC0tLS0gKi8KI2h1ZCB7CiAgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiAxOHB4OyBmbGV4LXdyYXA6IHdyYXA7CiAgcGFkZGluZzogMTJweCA0cHggMTBweDsgYm9yZGVyLWJvdHRvbTogMnB4IHNvbGlkICMxNDUwNmU7Cn0KLmh1ZC10aXRsZSB7IGZvbnQtc2l6ZTogMjJweDsgZm9udC13ZWlnaHQ6IDgwMDsgbGV0dGVyLXNwYWNpbmc6IDJweDsgY29sb3I6ICM3ZmUzZmY7IHRleHQtc2hhZG93OiAwIDAgMTRweCAjMWI5ZmM0OyB9Ci5odWQtaXRlbSB7IGZvbnQtc2l6ZTogMTZweDsgfQouaHVkLWxhYmVsIHsgY29sb3I6ICM4ZmM3ZGQ7IGZvbnQtc2l6ZTogMTNweDsgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsgbGV0dGVyLXNwYWNpbmc6IDFweDsgbWFyZ2luLXJpZ2h0OiA2cHg7IH0KLmJhciB7IHBvc2l0aW9uOiByZWxhdGl2ZTsgZGlzcGxheTogaW5saW5lLWJsb2NrOyB3aWR0aDogMTcwcHg7IGhlaWdodDogMjBweDsgYmFja2dyb3VuZDogIzBhMmEzZDsgYm9yZGVyOiAxcHggc29saWQgIzJiN2VhNjsgYm9yZGVyLXJhZGl1czogMTBweDsgb3ZlcmZsb3c6IGhpZGRlbjsgdmVydGljYWwtYWxpZ246IG1pZGRsZTsgfQouYmFyLWZpbGwgeyBoZWlnaHQ6IDEwMCU7IHRyYW5zaXRpb246IHdpZHRoIC4yNXM7IH0KLmJhci1maWxsLmhwIHsgYmFja2dyb3VuZDogbGluZWFyLWdyYWRpZW50KDkwZGVnLCAjMWZhZTZiLCAjMzdlMDhmKTsgfQouYmFyLWZpbGwuZW5lbXkgeyBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoOTBkZWcsICNjMjJlNGEsICNmZjVkN2EpOyB9Ci5iYXItdGV4dCB7IHBvc2l0aW9uOiBhYnNvbHV0ZTsgaW5zZXQ6IDA7IGRpc3BsYXk6IGZsZXg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGp1c3RpZnktY29udGVudDogY2VudGVyOyBmb250LXNpemU6IDEzcHg7IGZvbnQtd2VpZ2h0OiA3MDA7IGNvbG9yOiAjZmZmOyB0ZXh0LXNoYWRvdzogMCAxcHggMnB4ICMwMDA7IH0KI2h1ZC1zb3VuZCB7IGJhY2tncm91bmQ6ICMwYTJhM2Q7IGNvbG9yOiAjN2ZlM2ZmOyBib3JkZXI6IDFweCBzb2xpZCAjMmI3ZWE2OyBib3JkZXItcmFkaXVzOiA2cHg7IGZvbnQtc2l6ZTogMTZweDsgcGFkZGluZzogMnB4IDEwcHg7IGN1cnNvcjogcG9pbnRlcjsgfQoKLyogLS0tLSBnZW5lcmljIC0tLS0gKi8KI3ZpZXcgeyBwYWRkaW5nOiAxOHB4IDAgOHB4OyBtaW4taGVpZ2h0OiA1NjBweDsgfQpoMSB7IGZvbnQtc2l6ZTogMzBweDsgbWFyZ2luOiA2cHggMCA0cHg7IGNvbG9yOiAjYWVlOWZmOyB9CmgyIHsgZm9udC1zaXplOiAyMnB4OyBtYXJnaW46IDRweCAwIDEwcHg7IGNvbG9yOiAjYWVlOWZmOyB9CnAuc3ViIHsgY29sb3I6ICM5ZmM2ZDg7IGZvbnQtc2l6ZTogMTZweDsgbWFyZ2luOiA0cHggMCAxNHB4OyB9CmJ1dHRvbiB7IGZvbnQtZmFtaWx5OiBpbmhlcml0OyB9Ci5idG4gewogIGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxODBkZWcsICMwZjViN2QsICMwYTNkNTcpOyBjb2xvcjogI2VhZjlmZjsKICBib3JkZXI6IDJweCBzb2xpZCAjMzViNmU4OyBib3JkZXItcmFkaXVzOiAxMHB4OyBwYWRkaW5nOiAxMnB4IDIycHg7CiAgZm9udC1zaXplOiAxN3B4OyBmb250LXdlaWdodDogNzAwOyBjdXJzb3I6IHBvaW50ZXI7Cn0KLmJ0bjpob3Zlcjpub3QoOmRpc2FibGVkKSB7IGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxODBkZWcsICMxNDc3OWYsICMwZDRkNmIpOyBib3gtc2hhZG93OiAwIDAgMTRweCAjMWI5ZmM0OyB9Ci5idG46ZGlzYWJsZWQgeyBvcGFjaXR5OiAuNDU7IGN1cnNvcjogZGVmYXVsdDsgfQouYnRuLnByaW1hcnkgeyBib3JkZXItY29sb3I6ICNmZmQxNjY7IGNvbG9yOiAjZmZlOWFkOyB9Ci5idG4uZGFuZ2VyIHsgYm9yZGVyLWNvbG9yOiAjZmY1ZDdhOyB9CiNsb2cgeyBtaW4taGVpZ2h0OiAyNHB4OyBjb2xvcjogIzhmYzdkZDsgZm9udC1zaXplOiAxNHB4OyBwYWRkaW5nOiA0cHggMnB4OyB9Ci5jZW50ZXIgeyB0ZXh0LWFsaWduOiBjZW50ZXI7IH0KCi8qIC0tLS0gdGl0bGUgc2NyZWVuIC0tLS0gKi8KLnRpdGxlLXNjcmVlbiB7IHRleHQtYWxpZ246IGNlbnRlcjsgcGFkZGluZy10b3A6IDYwcHg7IH0KLnRpdGxlLXNjcmVlbiBoMSB7IGZvbnQtc2l6ZTogNTJweDsgbGV0dGVyLXNwYWNpbmc6IDNweDsgY29sb3I6ICM3ZmUzZmY7IHRleHQtc2hhZG93OiAwIDAgMjZweCAjMWI5ZmM0OyBtYXJnaW4tYm90dG9tOiAycHg7IH0KLnRpdGxlLXNjcmVlbiAudGFnbGluZSB7IGZvbnQtc2l6ZTogMjBweDsgY29sb3I6ICNiZmU2ZjU7IG1hcmdpbjogNnB4IDAgMjZweDsgfQoudGl0bGUtc2NyZWVuIC5ob3d0byB7IG1heC13aWR0aDogNjQwcHg7IG1hcmdpbjogMCBhdXRvIDI2cHg7IHRleHQtYWxpZ246IGxlZnQ7IGJhY2tncm91bmQ6ICMwODI1MzY7IGJvcmRlcjogMXB4IHNvbGlkICMxNDUwNmU7IGJvcmRlci1yYWRpdXM6IDEycHg7IHBhZGRpbmc6IDE2cHggMjJweDsgZm9udC1zaXplOiAxNnB4OyBsaW5lLWhlaWdodDogMS42NTsgfQoudGl0bGUtc2NyZWVuIC5ob3d0byBiIHsgY29sb3I6ICNmZmQxNjY7IH0KCi8qIC0tLS0gbWFwIC0tLS0gKi8KLm1hcC13cmFwIHsgcG9zaXRpb246IHJlbGF0aXZlOyB9Ci5tYXAtcm93IHsgZGlzcGxheTogZmxleDsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IGdhcDogOTBweDsgbWFyZ2luOiA5cHggMDsgfQoubWFwLW5vZGUgewogIHdpZHRoOiAxNTBweDsgbWluLWhlaWdodDogNzRweDsgYm9yZGVyLXJhZGl1czogMTJweDsgY3Vyc29yOiBwb2ludGVyOwogIGJhY2tncm91bmQ6IGxpbmVhci1ncmFkaWVudCgxODBkZWcsICMwZDNhNTIsICMwODI1MzYpOyBib3JkZXI6IDJweCBzb2xpZCAjMmI3ZWE2OwogIGNvbG9yOiAjZDdmM2ZmOyBwYWRkaW5nOiA2cHggOHB4OyB0ZXh0LWFsaWduOiBjZW50ZXI7Cn0KLm1hcC1ub2RlIC5ub2RlLWljb24geyBmb250LXNpemU6IDI2cHg7IGxpbmUtaGVpZ2h0OiAxOyB9Ci5tYXAtbm9kZSAubm9kZS1uYW1lIHsgZm9udC1zaXplOiAxNnB4OyBmb250LXdlaWdodDogODAwOyBtYXJnaW4tdG9wOiAycHg7IH0KLm1hcC1ub2RlIC5ub2RlLXN1YiB7IGZvbnQtc2l6ZTogMTJweDsgY29sb3I6ICM5ZmM2ZDg7IG1hcmdpbi10b3A6IDFweDsgfQoubWFwLW5vZGU6aG92ZXI6bm90KDpkaXNhYmxlZCkgeyBib3JkZXItY29sb3I6ICNmZmQxNjY7IGJveC1zaGFkb3c6IDAgMCAxNnB4ICMxYjlmYzQ7IHRyYW5zZm9ybTogdHJhbnNsYXRlWSgtMnB4KTsgfQoubWFwLW5vZGU6ZGlzYWJsZWQgeyBvcGFjaXR5OiAuMzg7IGN1cnNvcjogZGVmYXVsdDsgfQoubWFwLW5vZGUuZWxpdGUgeyBib3JkZXItY29sb3I6ICNjMDg0ZmM7IH0KLm1hcC1ub2RlLmJvc3MgeyBib3JkZXItY29sb3I6ICNmZjVkN2E7IHdpZHRoOiAxOTBweDsgfQoubWFwLW5vZGUucmVzdCB7IGJvcmRlci1jb2xvcjogIzM3ZTA4ZjsgfQoubWFwLW5vZGUuZXZlbnQgeyBib3JkZXItY29sb3I6ICNmZmQxNjY7IH0KLm1hcC1ub2RlLmRvbmUgeyBib3JkZXItY29sb3I6ICMzN2UwOGY7IGJhY2tncm91bmQ6ICMwYTJlMjI7IH0KLm1hcC1sZWdlbmQgeyB0ZXh0LWFsaWduOiBjZW50ZXI7IGNvbG9yOiAjOWZjNmQ4OyBmb250LXNpemU6IDE0cHg7IG1hcmdpbi10b3A6IDhweDsgfQoKLyogLS0tLSBjb21iYXQgLS0tLSAqLwouY29tYmF0LXRvcCB7IGRpc3BsYXk6IGZsZXg7IGdhcDogMThweDsgYWxpZ24taXRlbXM6IHN0cmV0Y2g7IH0KLmVuZW15LXBhbmVsLCAucGxheWVyLXBhbmVsIHsKICBmbGV4OiAxOyBiYWNrZ3JvdW5kOiAjMDgyNTM2OyBib3JkZXI6IDFweCBzb2xpZCAjMTQ1MDZlOyBib3JkZXItcmFkaXVzOiAxNHB4OyBwYWRkaW5nOiAxNHB4IDE4cHg7Cn0KLmVuZW15LXBhbmVsIHsgYm9yZGVyLWNvbG9yOiAjN2EyNDQwOyB9Ci5lbmVteS1uYW1lIHsgZm9udC1zaXplOiAyNHB4OyBmb250LXdlaWdodDogODAwOyB9Ci5lbmVteS1zdWIgeyBjb2xvcjogIzlmYzZkODsgZm9udC1zaXplOiAxNHB4OyBtYXJnaW46IDJweCAwIDhweDsgfQouZW5lbXktaHBiYXIgeyB3aWR0aDogMTAwJTsgfQouaW50ZW50IHsKICBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IG1hcmdpbi10b3A6IDEwcHg7IHBhZGRpbmc6IDhweCAxNHB4OyBib3JkZXItcmFkaXVzOiA5cHg7CiAgZm9udC1zaXplOiAxOHB4OyBmb250LXdlaWdodDogODAwOyBiYWNrZ3JvdW5kOiAjM2QwZjFlOyBib3JkZXI6IDJweCBzb2xpZCAjZmY1ZDdhOyBjb2xvcjogI2ZmYjNjMTsKfQouaW50ZW50LmJsb2NrIHsgYmFja2dyb3VuZDogIzBmMmM0ZDsgYm9yZGVyLWNvbG9yOiAjNWFhOWU2OyBjb2xvcjogI2JmZTBmZjsgfQouaW50ZW50LmJ1ZmYgeyBiYWNrZ3JvdW5kOiAjM2EyYjA3OyBib3JkZXItY29sb3I6ICNmZmQxNjY7IGNvbG9yOiAjZmZlOWFkOyB9Ci5wbGF5ZXItcGFuZWwgLnBsYXllci1uYW1lIHsgZm9udC1zaXplOiAyMnB4OyBmb250LXdlaWdodDogODAwOyB9Ci5ibG9jay1iYWRnZSB7IGRpc3BsYXk6IGlubGluZS1ibG9jazsgbWFyZ2luLWxlZnQ6IDEwcHg7IHBhZGRpbmc6IDRweCAxMnB4OyBib3JkZXItcmFkaXVzOiA4cHg7IGJhY2tncm91bmQ6ICMwZjJjNGQ7IGJvcmRlcjogMXB4IHNvbGlkICM1YWE5ZTY7IGZvbnQtd2VpZ2h0OiA4MDA7IH0KLmVuZXJneS1yb3cgeyBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IDEycHg7IG1hcmdpbjogMTRweCAwIDZweDsgfQouZW5lcmd5LWxhYmVsIHsgZm9udC1zaXplOiAxN3B4OyBmb250LXdlaWdodDogODAwOyBjb2xvcjogI2ZmZDE2NjsgfQoub3JiIHsKICB3aWR0aDogNDBweDsgaGVpZ2h0OiA0MHB4OyBib3JkZXItcmFkaXVzOiA1MCU7IGRpc3BsYXk6IGlubGluZS1mbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsKICBmb250LXNpemU6IDIwcHg7IGZvbnQtd2VpZ2h0OiA5MDA7IGJhY2tncm91bmQ6IHJhZGlhbC1ncmFkaWVudChjaXJjbGUgYXQgMzUlIDMwJSwgI2ZmZTlhZCwgI2YwYTUwMCA2MCUsICM4YTVjMDApOwogIGNvbG9yOiAjMjMxNjAwOyBib3JkZXI6IDJweCBzb2xpZCAjZmZkMTY2Owp9Ci5vcmIuc3BlbnQgeyBiYWNrZ3JvdW5kOiAjMTIzMDNmOyBjb2xvcjogIzRhNzM4NjsgYm9yZGVyLWNvbG9yOiAjMWQ0YTYxOyB9Ci5oYW5kIHsgZGlzcGxheTogZmxleDsgZ2FwOiAxMnB4OyBmbGV4LXdyYXA6IHdyYXA7IG1hcmdpbjogMTBweCAwIDE0cHg7IG1pbi1oZWlnaHQ6IDE5MHB4OyB9Ci5jYXJkIHsKICB3aWR0aDogMTY4cHg7IG1pbi1oZWlnaHQ6IDE4NnB4OyBib3JkZXItcmFkaXVzOiAxMnB4OyBwYWRkaW5nOiAxMHB4IDEycHg7IGN1cnNvcjogcG9pbnRlcjsgdGV4dC1hbGlnbjogbGVmdDsKICBiYWNrZ3JvdW5kOiBsaW5lYXItZ3JhZGllbnQoMTgwZGVnLCAjMTAzOTVhLCAjMGEyYTNkKTsgYm9yZGVyOiAycHggc29saWQgIzJiN2VhNjsgY29sb3I6ICNlYWY5ZmY7CiAgZGlzcGxheTogZmxleDsgZmxleC1kaXJlY3Rpb246IGNvbHVtbjsKfQouY2FyZDpob3Zlcjpub3QoOmRpc2FibGVkKSB7IGJvcmRlci1jb2xvcjogI2ZmZDE2NjsgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKC02cHgpOyBib3gtc2hhZG93OiAwIDhweCAyMHB4IHJnYmEoMCwwLDAsLjUpOyB9Ci5jYXJkOmRpc2FibGVkIHsgb3BhY2l0eTogLjU7IGN1cnNvcjogZGVmYXVsdDsgfQouY2FyZC5hdHRhY2sgeyBib3JkZXItdG9wOiA2cHggc29saWQgI2ZmNWQ3YTsgfQouY2FyZC5za2lsbCB7IGJvcmRlci10b3A6IDZweCBzb2xpZCAjNWFhOWU2OyB9Ci5jYXJkLnBvd2VyIHsgYm9yZGVyLXRvcDogNnB4IHNvbGlkICNjMDg0ZmM7IH0KLmNhcmQgLmNvc3QgewogIHdpZHRoOiAzNHB4OyBoZWlnaHQ6IDM0cHg7IGJvcmRlci1yYWRpdXM6IDUwJTsgZGlzcGxheTogaW5saW5lLWZsZXg7IGFsaWduLWl0ZW1zOiBjZW50ZXI7IGp1c3RpZnktY29udGVudDogY2VudGVyOwogIGZvbnQtc2l6ZTogMTlweDsgZm9udC13ZWlnaHQ6IDkwMDsgYmFja2dyb3VuZDogcmFkaWFsLWdyYWRpZW50KGNpcmNsZSBhdCAzNSUgMzAlLCAjZmZlOWFkLCAjZjBhNTAwIDYwJSwgIzhhNWMwMCk7IGNvbG9yOiAjMjMxNjAwOwp9Ci5jYXJkIC5jYXJkLW5hbWUgeyBmb250LXNpemU6IDE4cHg7IGZvbnQtd2VpZ2h0OiA4MDA7IG1hcmdpbi10b3A6IDZweDsgfQouY2FyZCAuY2FyZC10eXBlIHsgZm9udC1zaXplOiAxMnB4OyB0ZXh0LXRyYW5zZm9ybTogdXBwZXJjYXNlOyBsZXR0ZXItc3BhY2luZzogMXB4OyBjb2xvcjogIzhmYzdkZDsgfQouY2FyZCAuY2FyZC10ZXh0IHsgZm9udC1zaXplOiAxNXB4OyBsaW5lLWhlaWdodDogMS40NTsgbWFyZ2luLXRvcDogOHB4OyB9Ci5jYXJkIC5jYXJkLXRleHQgYiB7IGNvbG9yOiAjZmZkMTY2OyBmb250LXNpemU6IDE3cHg7IH0KLmNhcmQgLmNhcmQtdXAgeyBjb2xvcjogIzM3ZTA4ZjsgZm9udC1zaXplOiAxM3B4OyBmb250LXdlaWdodDogNzAwOyB9Ci5jb21iYXQtYWN0aW9ucyB7IGRpc3BsYXk6IGZsZXg7IGdhcDogMTRweDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgfQoucGlsZXMgeyBjb2xvcjogIzlmYzZkODsgZm9udC1zaXplOiAxNXB4OyB9Ci5waWxlcyBiIHsgY29sb3I6ICNkN2YzZmY7IH0KCi8qIC0tLS0gcmV3YXJkIC8gcmVzdCAvIGV2ZW50IC8gZW5kIC0tLS0gKi8KLmNob2ljZS1yb3cgeyBkaXNwbGF5OiBmbGV4OyBnYXA6IDE0cHg7IGZsZXgtd3JhcDogd3JhcDsganVzdGlmeS1jb250ZW50OiBjZW50ZXI7IG1hcmdpbjogMTZweCAwOyB9Ci5jaG9pY2Utcm93IC5jYXJkIHsgY3Vyc29yOiBwb2ludGVyOyB9Ci5yZXdhcmQtZ29sZCB7IGZvbnQtc2l6ZTogMTlweDsgY29sb3I6ICNmZmQxNjY7IGZvbnQtd2VpZ2h0OiA4MDA7IHRleHQtYWxpZ246IGNlbnRlcjsgbWFyZ2luOiA2cHggMDsgfQoucGFuZWwgeyBiYWNrZ3JvdW5kOiAjMDgyNTM2OyBib3JkZXI6IDFweCBzb2xpZCAjMTQ1MDZlOyBib3JkZXItcmFkaXVzOiAxNHB4OyBwYWRkaW5nOiAyMHB4IDI0cHg7IG1heC13aWR0aDogNzIwcHg7IG1hcmdpbjogMCBhdXRvOyB9Ci5wYW5lbCBwIHsgZm9udC1zaXplOiAxN3B4OyBsaW5lLWhlaWdodDogMS42OyB9Ci5lbmQtc2NyZWVuIHsgdGV4dC1hbGlnbjogY2VudGVyOyBwYWRkaW5nLXRvcDogNDBweDsgfQouZW5kLXNjcmVlbiBoMSB7IGZvbnQtc2l6ZTogNDZweDsgfQouZW5kLXNjcmVlbiBoMS53aW4geyBjb2xvcjogIzM3ZTA4ZjsgdGV4dC1zaGFkb3c6IDAgMCAyMnB4ICMxZmFlNmI7IH0KLmVuZC1zY3JlZW4gaDEubG9zZSB7IGNvbG9yOiAjZmY1ZDdhOyB0ZXh0LXNoYWRvdzogMCAwIDIycHggI2MyMmU0YTsgfQouc3RhdHMgeyBkaXNwbGF5OiBpbmxpbmUtYmxvY2s7IHRleHQtYWxpZ246IGxlZnQ7IGJhY2tncm91bmQ6ICMwODI1MzY7IGJvcmRlcjogMXB4IHNvbGlkICMxNDUwNmU7IGJvcmRlci1yYWRpdXM6IDEycHg7IHBhZGRpbmc6IDE2cHggMjZweDsgZm9udC1zaXplOiAxN3B4OyBsaW5lLWhlaWdodDogMS45OyBtYXJnaW46IDE0cHggMCAyMnB4OyB9Ci5zdGF0cyBiIHsgY29sb3I6ICNmZmQxNjY7IH0K
+/* Deck of the Deep — deep-sea roguelike deckbuilder. No dependencies, no network. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #04121f radial-gradient(1200px 700px at 50% -10%, #0b3550 0%, #04121f 55%, #020a12 100%);
+  color: #d7f3ff;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 0 16px 24px; }
+
+/* ---- HUD ---- */
+#hud {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 12px 4px 10px; border-bottom: 2px solid #14506e;
+}
+.hud-title { font-size: 22px; font-weight: 800; letter-spacing: 2px; color: #7fe3ff; text-shadow: 0 0 14px #1b9fc4; }
+.hud-item { font-size: 16px; }
+.hud-label { color: #8fc7dd; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-right: 6px; }
+.bar { position: relative; display: inline-block; width: 170px; height: 20px; background: #0a2a3d; border: 1px solid #2b7ea6; border-radius: 10px; overflow: hidden; vertical-align: middle; }
+.bar-fill { height: 100%; transition: width .25s; }
+.bar-fill.hp { background: linear-gradient(90deg, #1fae6b, #37e08f); }
+.bar-fill.enemy { background: linear-gradient(90deg, #c22e4a, #ff5d7a); }
+.bar-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px #000; }
+#hud-sound { background: #0a2a3d; color: #7fe3ff; border: 1px solid #2b7ea6; border-radius: 6px; font-size: 16px; padding: 2px 10px; cursor: pointer; }
+
+/* ---- generic ---- */
+#view { padding: 18px 0 8px; min-height: 560px; }
+h1 { font-size: 30px; margin: 6px 0 4px; color: #aee9ff; }
+h2 { font-size: 22px; margin: 4px 0 10px; color: #aee9ff; }
+p.sub { color: #9fc6d8; font-size: 16px; margin: 4px 0 14px; }
+button { font-family: inherit; }
+.btn {
+  background: linear-gradient(180deg, #0f5b7d, #0a3d57); color: #eaf9ff;
+  border: 2px solid #35b6e8; border-radius: 10px; padding: 12px 22px;
+  font-size: 17px; font-weight: 700; cursor: pointer;
+}
+.btn:hover:not(:disabled) { background: linear-gradient(180deg, #14779f, #0d4d6b); box-shadow: 0 0 14px #1b9fc4; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { border-color: #ffd166; color: #ffe9ad; }
+.btn.danger { border-color: #ff5d7a; }
+#log { min-height: 24px; color: #8fc7dd; font-size: 14px; padding: 4px 2px; }
+.center { text-align: center; }
+
+/* ---- title screen ---- */
+.title-screen { text-align: center; padding-top: 60px; }
+.title-screen h1 { font-size: 52px; letter-spacing: 3px; color: #7fe3ff; text-shadow: 0 0 26px #1b9fc4; margin-bottom: 2px; }
+.title-screen .tagline { font-size: 20px; color: #bfe6f5; margin: 6px 0 26px; }
+.title-screen .howto { max-width: 640px; margin: 0 auto 26px; text-align: left; background: #082536; border: 1px solid #14506e; border-radius: 12px; padding: 16px 22px; font-size: 16px; line-height: 1.65; }
+.title-screen .howto b { color: #ffd166; }
+
+/* ---- map ---- */
+.map-wrap { position: relative; }
+.map-row { display: flex; justify-content: center; gap: 90px; margin: 9px 0; }
+.map-node {
+  width: 150px; min-height: 74px; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(180deg, #0d3a52, #082536); border: 2px solid #2b7ea6;
+  color: #d7f3ff; padding: 6px 8px; text-align: center;
+}
+.map-node .node-icon { font-size: 26px; line-height: 1; }
+.map-node .node-name { font-size: 16px; font-weight: 800; margin-top: 2px; }
+.map-node .node-sub { font-size: 12px; color: #9fc6d8; margin-top: 1px; }
+.map-node:hover:not(:disabled) { border-color: #ffd166; box-shadow: 0 0 16px #1b9fc4; transform: translateY(-2px); }
+.map-node:disabled { opacity: .38; cursor: default; }
+.map-node.elite { border-color: #c084fc; }
+.map-node.boss { border-color: #ff5d7a; width: 190px; }
+.map-node.rest { border-color: #37e08f; }
+.map-node.event { border-color: #ffd166; }
+.map-node.done { border-color: #37e08f; background: #0a2e22; }
+.map-legend { text-align: center; color: #9fc6d8; font-size: 14px; margin-top: 8px; }
+
+/* ---- combat ---- */
+.combat-top { display: flex; gap: 18px; align-items: stretch; }
+.enemy-panel, .player-panel {
+  flex: 1; background: #082536; border: 1px solid #14506e; border-radius: 14px; padding: 14px 18px;
+}
+.enemy-panel { border-color: #7a2440; }
+.enemy-name { font-size: 24px; font-weight: 800; }
+.enemy-sub { color: #9fc6d8; font-size: 14px; margin: 2px 0 8px; }
+.enemy-hpbar { width: 100%; }
+.intent {
+  display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 9px;
+  font-size: 18px; font-weight: 800; background: #3d0f1e; border: 2px solid #ff5d7a; color: #ffb3c1;
+}
+.intent.block { background: #0f2c4d; border-color: #5aa9e6; color: #bfe0ff; }
+.intent.buff { background: #3a2b07; border-color: #ffd166; color: #ffe9ad; }
+.player-panel .player-name { font-size: 22px; font-weight: 800; }
+.block-badge { display: inline-block; margin-left: 10px; padding: 4px 12px; border-radius: 8px; background: #0f2c4d; border: 1px solid #5aa9e6; font-weight: 800; }
+.energy-row { display: flex; align-items: center; gap: 12px; margin: 14px 0 6px; }
+.energy-label { font-size: 17px; font-weight: 800; color: #ffd166; }
+.orb {
+  width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; background: radial-gradient(circle at 35% 30%, #ffe9ad, #f0a500 60%, #8a5c00);
+  color: #231600; border: 2px solid #ffd166;
+}
+.orb.spent { background: #12303f; color: #4a7386; border-color: #1d4a61; }
+.hand { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0 14px; min-height: 190px; }
+.card {
+  width: 168px; min-height: 186px; border-radius: 12px; padding: 10px 12px; cursor: pointer; text-align: left;
+  background: linear-gradient(180deg, #10395a, #0a2a3d); border: 2px solid #2b7ea6; color: #eaf9ff;
+  display: flex; flex-direction: column;
+}
+.card:hover:not(:disabled) { border-color: #ffd166; transform: translateY(-6px); box-shadow: 0 8px 20px rgba(0,0,0,.5); }
+.card:disabled { opacity: .5; cursor: default; }
+.card.attack { border-top: 6px solid #ff5d7a; }
+.card.skill { border-top: 6px solid #5aa9e6; }
+.card.power { border-top: 6px solid #c084fc; }
+.card .cost {
+  width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 19px; font-weight: 900; background: radial-gradient(circle at 35% 30%, #ffe9ad, #f0a500 60%, #8a5c00); color: #231600;
+}
+.card .card-name { font-size: 18px; font-weight: 800; margin-top: 6px; }
+.card .card-type { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #8fc7dd; }
+.card .card-text { font-size: 15px; line-height: 1.45; margin-top: 8px; }
+.card .card-text b { color: #ffd166; font-size: 17px; }
+.card .card-up { color: #37e08f; font-size: 13px; font-weight: 700; }
+.combat-actions { display: flex; gap: 14px; align-items: center; }
+.piles { color: #9fc6d8; font-size: 15px; }
+.piles b { color: #d7f3ff; }
+
+/* ---- reward / rest / event / end ---- */
+.choice-row { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin: 16px 0; }
+.choice-row .card { cursor: pointer; }
+.reward-gold { font-size: 19px; color: #ffd166; font-weight: 800; text-align: center; margin: 6px 0; }
+.panel { background: #082536; border: 1px solid #14506e; border-radius: 14px; padding: 20px 24px; max-width: 720px; margin: 0 auto; }
+.panel p { font-size: 17px; line-height: 1.6; }
+.end-screen { text-align: center; padding-top: 40px; }
+.end-screen h1 { font-size: 46px; }
+.end-screen h1.win { color: #37e08f; text-shadow: 0 0 22px #1fae6b; }
+.end-screen h1.lose { color: #ff5d7a; text-shadow: 0 0 22px #c22e4a; }
+.stats { display: inline-block; text-align: left; background: #082536; border: 1px solid #14506e; border-radius: 12px; padding: 16px 26px; font-size: 17px; line-height: 1.9; margin: 14px 0 22px; }
+.stats b { color: #ffd166; }
