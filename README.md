@@ -12,8 +12,10 @@ Dive through 7 floors of a sunken map — battles, an elite, rest sites and a sh
 
 - **Map:** pick your path through branching rooms; the run ends at the boss on floor 7
 - **Combat:** each turn gives you **3 Energy** and **5 cards** — click a card to play it; watch the enemy's **intent** to see exactly what it will do next
-- **Deck:** after every victory, add **1 of 3 cards** to your deck; rest to heal 20 HP or sharpen a card (+3 damage / +3 Block)
-- **Cards:** attacks, blocks, card draw, hexes and energy powers — 12 card types, upgrades included
+- **Deck:** after every victory, add **1 of 3 cards** to your deck; rest to heal 25 HP or sharpen a card (+3 damage / +3 Block)
+- **Cards:** attacks, blocks, card draw, hexes and energy powers — 14 card types, upgrades included
+- **Relics:** 5 named relics earned from elites — Coral Charm, Kraken's Eye, Anchor of the Deep, Pearl of Calm and Tidecaller's Charm — shown as chips in the HUD
+- **Boss:** The Drowned King on floor 7, with a big health bar and a telegraphed heavy attack — watch his intent!
 - **Score:** kills, cards played, turns fought, gold earned and final deck size on the end screen
 
 ## Run it

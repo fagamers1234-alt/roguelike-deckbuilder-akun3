@@ -31,7 +31,7 @@ function makeRng(seed) {
 
 // ---------- card catalogue ----------
 const CARDS = {
-  strike:  { name: 'Strike',        cost: 1, type: 'attack', dmg: 6,  desc: s => `Deal <b>${s.dmg}</b> damage.` },
+  strike:  { name: 'Strike',        cost: 1, type: 'attack', dmg: 7,  desc: s => `Deal <b>${s.dmg}</b> damage.` },
   guard:   { name: 'Guard',         cost: 1, type: 'skill',  block: 5, desc: s => `Gain <b>${s.block}</b> Block.` },
   bash:    { name: 'Heavy Blow',    cost: 2, type: 'attack', dmg: 10, desc: s => `Deal <b>${s.dmg}</b> damage.` },
   jab:     { name: 'Quick Jab',     cost: 0, type: 'attack', dmg: 3,  desc: s => `Deal <b>${s.dmg}</b> damage.` },
@@ -72,6 +72,8 @@ const RELICS = {
   coral:  { name: 'Coral Charm',       fx: '+1 Energy on turn 1 of every combat' },
   kraken: { name: "Kraken's Eye",      fx: 'Draw +1 card every turn' },
   anchor: { name: 'Anchor of the Deep', fx: 'Start every combat with 8 Block' },
+  pearl:  { name: 'Pearl of Calm',     fx: 'Heal 3 HP after every victory' },
+  tide:   { name: "Tidecaller's Charm", fx: 'Gain 2 Block at the start of every turn' },
 };
 
 // ---------- enemies ----------
@@ -79,9 +81,9 @@ const ENEMIES = {
   slime:   { name: 'Gloom Slime',      hp: 24, tier: 1, sub: 'A blob of the deep dark.', intents: [{ k: 'attack', v: 5 }, { k: 'attack', v: 6 }, { k: 'block', v: 6 }] },
   bat:     { name: 'Cave Bat',         hp: 20, tier: 1, sub: 'It shrieks in the dark.', intents: [{ k: 'attack', v: 4 }, { k: 'attack', v: 5 }, { k: 'block', v: 8 }] },
   rattler: { name: 'Bone Rattler',     hp: 24, tier: 1, sub: 'Bones that refuse to rest.', intents: [{ k: 'attack', v: 6 }, { k: 'attack', v: 5 }, { k: 'buff', v: 3 }] },
-  sentry:  { name: 'Bone Sentry',      hp: 34, tier: 2, sub: 'Guardian of the sunken gate.', intents: [{ k: 'attack', v: 8 }, { k: 'attack', v: 9 }, { k: 'block', v: 9 }] },
-  cultist: { name: 'Mire Cultist',     hp: 32, tier: 2, sub: 'It chants to the drowned god.', intents: [{ k: 'attack', v: 6 }, { k: 'buff', v: 4 }, { k: 'attack', v: 8 }] },
-  knight:  { name: 'Deep Knight',      hp: 50, tier: 'elite', sub: 'ELITE — Champion of the abyss.', intents: [{ k: 'attack', v: 10 }, { k: 'attack', v: 12 }, { k: 'block', v: 10 }, { k: 'buff', v: 4 }] },
+  sentry:  { name: 'Bone Sentry',      hp: 30, tier: 2, sub: 'Guardian of the sunken gate.', intents: [{ k: 'attack', v: 7 }, { k: 'attack', v: 8 }, { k: 'block', v: 9 }] },
+  cultist: { name: 'Mire Cultist',     hp: 29, tier: 2, sub: 'It chants to the drowned god.', intents: [{ k: 'attack', v: 6 }, { k: 'buff', v: 4 }, { k: 'attack', v: 7 }] },
+  knight:  { name: 'Deep Knight',      hp: 46, tier: 'elite', sub: 'ELITE — Champion of the abyss.', intents: [{ k: 'attack', v: 9 }, { k: 'attack', v: 11 }, { k: 'block', v: 10 }, { k: 'buff', v: 4 }] },
   king:    { name: 'The Drowned King', hp: 76, tier: 'boss', sub: 'BOSS — Ruler of the sunken deep.', intents: [{ k: 'attack', v: 11 }, { k: 'attack', v: 13 }, { k: 'block', v: 12 }, { k: 'buff', v: 5 }] },
 };
 const TIER1 = ['slime', 'bat', 'rattler'];
@@ -219,6 +221,8 @@ function startTurn(first) {
     pickIntent(c.enemy, true);
   }
   c.block = (c.turn === 1 && G.relics.includes('anchor')) ? 8 : 0;
+  // Tidecaller's Charm: steady Block at the start of every turn.
+  if (G.relics.includes('tide')) c.block += 2;
   c.energy = c.maxEnergy + c.energyNext + (c.turn === 1 ? (c.firstTurnBonus || 0) : 0);
   c.energyNext = 0;
   drawCards(5 + (G.relics.includes('kraken') ? 1 : 0));
@@ -319,6 +323,8 @@ function winCombat() {
   const goldGain = node.type === 'elite' ? G.rng.int(22, 30) : node.type === 'boss' ? 0 : G.rng.int(12, 20);
   G.gold += goldGain;
   G.stats.goldEarned += goldGain;
+  // Pearl of Calm: a small heal after every victory.
+  if (G.relics.includes('pearl')) G.hp = Math.min(G.maxHp, G.hp + 3);
   beep(880, 0.12);
   if (node.type === 'boss') { G.stats.floorsCleared += 1; winRun(); return; }
   // Elite win awards a named relic (first unowned one, shuffled).
@@ -495,8 +501,8 @@ function render() {
 function titleHTML() {
   return `<div class="title-screen">
     <h1>⚓ DECK OF THE DEEP</h1>
-    <p class="tagline">A roguelike deckbuilder beneath the waves.</p>
-    <p class="hook">⚔️ 7 floors. 1 king. Can you survive the deep?</p>
+    <p class="tagline">A roguelike deckbuilder beneath the waves — every card counts, every floor bites.</p>
+    <p class="hook">⚔️ Build your deck. Beat 7 floors. Slay the Drowned King — or sleep with the fishes.</p>
     <div class="howto">
       <b>How to play:</b> Pick a path through 7 floors of rooms — battles, an elite, rest sites and a shrine —
       then face <b>The Drowned King</b>.<br>
@@ -561,7 +567,8 @@ function combatHTML() {
     orbs += `<span class="orb ${i < c.energy ? '' : 'spent'}">${i < c.energy ? '●' : '○'}</span>`;
   }
   const banner = e.tier === 'boss'
-    ? `<div class="hook-banner boss">👑 FINAL BOSS — THE DROWNED KING<span class="banner-sub">Defeat him and the deep is yours!</span></div>`
+    ? `<div class="hook-banner boss">👑 FINAL BOSS — THE DROWNED KING<span class="banner-sub">Defeat him and the deep is yours!</span></div>
+  <div class="boss-hpbar"><div class="boss-hp-label">👑 THE DROWNED KING</div>${barHTML(e.hp, e.maxHp, 'boss')}<div class="boss-telegraph">${intent.k === 'attack' && intent.v >= 12 ? '⚠️ HEAVY BLOW INCOMING — the King raises his trident! Block or end this fast!' : intent.k === 'attack' ? '⚔️ The King is about to strike — watch his intent!' : 'The King gathers his dark power…'}</div></div>`
     : e.tier === 'elite'
       ? `<div class="hook-banner">💀 ELITE — ${esc(e.name.toUpperCase())} BLOCKS YOUR PATH!<span class="banner-sub">Beat this elite to claim a named relic.</span></div>`
       : `<div class="hook-banner">⚔️ FLOOR ${G.floor} — ${esc(e.name.toUpperCase())} BLOCKS YOUR PATH!</div>`;
@@ -575,7 +582,7 @@ function combatHTML() {
     <div class="enemy-panel">
       <div class="enemy-name">${esc(e.name)} ${e.tier === 'elite' ? '💀' : e.tier === 'boss' ? '👑' : ''}</div>
       <div class="enemy-sub">${esc(e.sub)}</div>
-      ${barHTML(e.hp, e.maxHp, 'enemy')}
+      ${e.tier === 'boss' ? '<div class="enemy-sub">👑 His health is tracked in the big bar above — focus on his intent!</div>' : barHTML(e.hp, e.maxHp, 'enemy')}
       <div>${e.block > 0 ? `<span class="block-badge">🛡️ Block ${e.block}</span>` : ''}${e.atkBonus > 0 ? ` <span class="block-badge">⚔️ +${e.atkBonus} attack</span>` : ''}</div>
       <div><span class="intent ${intentCls}">${intentLabel}${intentText(intent)}</span></div>
     </div>
@@ -780,6 +787,46 @@ window.__deckdeep = {
       }
       return;
     }
+    if (kind === 'relic') {
+      // Play honestly through rows 0-2 (elite on row 2 grants a named relic),
+      // then step into the next battle so the HUD shows the relic chips.
+      newRun(seed);
+      for (let r = 0; r < 3; r++) {
+        const lane = r === 2 ? 1 : availableNodes()[0];
+        chooseNode(lane);
+        if (G.phase === 'combat') { G.combat.enemy.hp = 1; damageEnemy(999); winCombat(); }
+        if (G.phase === 'reward' && r < 2) chooseReward(G.reward.choices[0]);
+      }
+      if (G.phase === 'reward') chooseReward(G.reward.choices[0]);
+      if (G.phase === 'map') chooseNode(availableNodes()[0]); // row 3 is a rest row
+      if (G.phase === 'rest') restHeal(); // advance to row 4
+      if (G.phase === 'map') chooseNode(availableNodes()[0]); // row 4 battle, with relic HUD
+      return;
+    }
+    if (kind === 'boss') {
+      // Play honestly to the boss on row 6, then face the Drowned King.
+      // Re-roll the boss intent (real code path) until it telegraphs a heavy attack.
+      newRun(seed);
+      for (let r = 0; r < 6; r++) {
+        const lane = r === 2 ? 1 : availableNodes()[0];
+        chooseNode(lane);
+        if (G.phase === 'combat') { G.combat.enemy.hp = 1; damageEnemy(999); winCombat(); }
+        if (G.phase === 'reward') chooseReward(G.reward.choices[0]);
+        if (G.phase === 'rest') restHeal();
+        if (G.phase === 'event') eventChoice('leave');
+      }
+      chooseNode(availableNodes()[0]);
+      if (G.phase === 'combat') {
+        let guard = 0;
+        while (G.combat.enemy.intent.k !== 'attack' && guard++ < 8) pickIntent(G.combat.enemy, true);
+        if (G.combat.enemy.intent.k === 'attack' && G.combat.enemy.intent.v < 12) {
+          G.combat.enemy.intent = { k: 'attack', v: 13 };
+        }
+        setLog(`${G.combat.enemy.name} appears! Its intent: ${intentText(G.combat.enemy.intent)}.`);
+        render();
+      }
+      return;
+    }
     if (kind === 'end') {
       newRun(seed);
       G.stats.kills = 7; G.stats.cardsPlayed = 63; G.stats.turns = 41;
@@ -793,7 +840,7 @@ window.__deckdeep = {
 (function init() {
   const q = new URLSearchParams(window.location.search);
   const shot = q.get('shot');
-  if (shot && ['map', 'combat', 'reward', 'end'].includes(shot)) {
+  if (shot && ['map', 'combat', 'reward', 'relic', 'boss', 'end'].includes(shot)) {
     window.__deckdeep.shot(shot);
   } else {
     G = null;
